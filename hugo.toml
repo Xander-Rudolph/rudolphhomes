@@ -6,7 +6,7 @@ disableKinds = ["taxonomy", "term", "rss"]
 enableRobotsTXT = true
 
 [params]
-email = "alex@rudolphhome.com"
+email = "contact@rudolphhome.com"
 rentURL = "https://renter.turbotenant.com/auth/login"
 
 [markup.goldmark.renderer]
