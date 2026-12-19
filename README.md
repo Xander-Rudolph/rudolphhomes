@@ -17,13 +17,7 @@ Built with [Hugo](https://gohugo.io): you edit the text files in `content/`, and
 ./preview.sh
 ```
 
-Then open http://localhost:1313. The page updates as you save a file. Yellow notes marked "Needed" are open questions.
-
-## Finish the guest manual
-
-1. In `content/seattle/manual.md`, replace each `{{< needed "..." >}}` with the real answer.
-2. Remove the line `draft: true` at the top. Until then the manual is left out of the website.
-   If a question is still open, the build stops and says which one.
+Then open http://localhost:1313. The page updates as you save a file.
 
 ## This repo is public
 

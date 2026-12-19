@@ -2,8 +2,6 @@
 title: "Guest manual"
 description: "How everything works in the Seattle condo."
 layout: manual
-# Draft: not published until every "needed" note below is replaced with the real answer.
-draft: true
 noindex: true
 sitemap: {disable: true}
 board:
@@ -24,15 +22,17 @@ You can drop off luggage before check-in or after check-out. Send us a message f
 
 Hold your phone against the wooden Wi-Fi tag on the blue wall, next to the washer. If that doesn't work, the network name and password are on the letter board beside it.
 
-The speed is about 36 Mbps. {{< needed "Where is the Ethernet port, and is there a cable?" >}}
+The speed is about 36 Mbps.
 
 ## Heating and cooling {#heat}
 
-**Heat** comes from the long baseboard heaters under the windows. Keep curtains, bags and bedding off them. {{< needed "How is the heat turned up or down: a thermostat (where?) or a knob on the heater?" >}}
+**Heat** comes from the long baseboard heaters under the windows. Keep curtains, bags and bedding off them.
 
 There's a small tower heater in the hall closet. Plug it straight into the wall, not into a power strip, and turn it off when you go to bed or go out.
 
-**Cooling** comes from a rolling air conditioner. {{< needed "Where does it stand, how does the hose go in the window, and which button starts it?" >}}
+**Cooling** comes from a rolling air conditioner.
+
+If you can't get the heat or the air conditioner to work, message us on Airbnb.
 
 ## Coffee corner {#coffee}
 
@@ -56,23 +56,23 @@ The stove top is electric glass. It stays hot for a while after you turn it off,
 One machine does both jobs, in the same drum. You don't move anything between washer and dryer.
 
 1. Press the power button and put your laundry in.
-2. {{< needed "Is the detergent drawer already filled, or should guests add their own each time? What may they use?" >}}
+2. Liquid detergent goes in the top drawer on the left, softener in the one below it.
 3. Make sure **Wash** and **Dry** are both lit. Turn one off if you only need the other.
 4. Turn the dial to **Normal** and press start, the button on the right.
 
 A load takes about two hours. Clothes can feel a little cool and damp when it's done. Shake them out, and they feel dry in a few seconds.
 
-If the screen asks you to clean the filter, pull it out at the bottom left of the panel, take off the lint and slide it back in. The iron and ironing board are in the hall closet.
+If the screen asks you to clean the filter, pull out the slim drawer marked **Filter**, just left of the panel. Take off the lint and slide it back in. The iron and ironing board are in the hall closet.
 
 ## TV, music and desk {#tv}
 
-The 55-inch TV runs on Fire TV, with Netflix. {{< needed "Do guests sign in with their own Netflix account, or is one already set up?" >}}
+The 55-inch TV runs on Fire TV, with Netflix.
 
-There's a record player by the TV, and board games. {{< needed "Where are the board games?" >}} You're welcome to use the desk and its monitor.
+There's a record player by the TV, and board games. You're welcome to use the desk and its monitor.
 
 ## Beds, towels and cleaning {#beds}
 
-The bedroom has a queen bed, and the sofa in the living room opens into a second bed. {{< needed "How does the sofa open, and where are its sheets, pillows and blankets?" >}}
+The bedroom has a queen bed, and the sofa in the living room opens into a second bed.
 
 Extra towels are on the shelves of the bedroom closet. The vacuum and mop are in the hall closet.
 
@@ -80,11 +80,7 @@ Extra towels are on the shelves of the bedroom closet. The vacuum and mop are in
 
 {{< photo exterior2 "Rooftop deck with benches and a picnic table facing the skyline" >}}
 
-The deck is for everyone in the building, with tables, benches and a wide view of downtown. {{< needed "How do guests get up there (elevator or stairs, key or code), and what are the hours?" >}}
-
-## Trash and recycling {#trash}
-
-{{< needed "Where do trash, recycling and food waste go, and where are the spare bags?" >}}
+The deck is for everyone in the building, with tables, benches and a wide view of downtown.
 
 ## Getting around {#around}
 
@@ -123,10 +119,10 @@ Need more time? Ask before 11 AM that day. Late check-out is $30 an hour, until 
 
 **Fire, medical emergency or crime happening now:** call 911.
 
-**Something in the condo isn't working:** message us on Airbnb, or call the number on the safety sheet in the condo.
+**Something in the condo isn't working:** message us on Airbnb.
 
 - **Police, not urgent:** [206-625-5011](tel:+12066255011)
 - **Poison control:** [1-800-222-1222](tel:+18002221222)
 - **Emergency room:** Virginia Mason, 1010 Spring Street, open day and night
 
-There is a smoke alarm, a fire extinguisher and a first aid kit. {{< needed "Where are the fire extinguisher and the first aid kit?" >}} Never use the elevator in a fire. The escape plan is on the safety sheet in the condo.
+There is a smoke alarm, a fire extinguisher and a first aid kit. In a fire, take the stairs, never the elevator.
