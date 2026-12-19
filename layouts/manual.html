@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="board" role="group" aria-label="The short version">
+  <h1>{{ .Parent.Title }}<br>{{ .Title }}</h1>
+  <dl>{{ range .Params.board }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl>
+</div>
+<div class="sheet">
+  <nav class="toc" aria-label="In this manual">{{ .TableOfContents }}</nav>
+  <article>{{ .Content }}</article>
+</div>
+{{ end }}

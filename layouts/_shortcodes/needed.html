@@ -1,0 +1,2 @@
+{{- if not .Page.Draft }}{{ errorf "%s still has an open question: %s" .Page.File.Path (.Get 0) }}{{ end -}}
+<mark class="needed">{{ .Get 0 }}</mark>

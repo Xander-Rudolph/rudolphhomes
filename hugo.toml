@@ -1,0 +1,19 @@
+# The real address is set by GitHub Pages when it publishes (.github/workflows/pages.yml).
+baseURL = "/"
+locale = "en-us"
+title = "Rudolph Homes"
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+[params]
+email = "rudolphhome41@gmail.com"
+rentURL = "https://renter.turbotenant.com/auth/login"
+
+[markup.goldmark.renderer]
+unsafe = false
+
+[imaging.jpeg]
+quality = 80
+
+[imaging.webp]
+quality = 78

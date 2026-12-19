@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ .Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ .Description }}">
+{{- if .Params.noindex }}
+<meta name="robots" content="noindex">
+{{- end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 15 16 5l12 10v13H4z' fill='%2322364f'/><path d='M13 28v-8h6v8z' fill='%23d98a4e'/></svg>">
+<link rel="preload" href="{{ "fonts/jost-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $css := resources.Get "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body class="{{ .Layout | default .Kind }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="{{ site.Home.RelPermalink }}">Rudolph Homes</a>
+  <nav aria-label="Main">
+    {{- range site.Sections.ByWeight }}
+    <a href="{{ .RelPermalink }}"{{ if eq . $.CurrentSection }} aria-current="true"{{ end }}>{{ index (split .Title " ") 0 }}</a>
+    {{- end }}
+    <a href="{{ site.Params.rentURL }}">Pay rent</a>
+  </nav>
+</header>
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+<footer>
+  <a href="{{ (site.GetPage "/aboutus").RelPermalink }}">About us</a>
+  <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+</footer>
+</body>
+</html>

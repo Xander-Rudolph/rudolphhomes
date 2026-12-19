@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{- with .Params.hero }}
+<div class="hero">{{ partial "photo.html" (dict "from" $ "name" . "alt" $.Params.heroAlt "sizes" "100vw" "eager" true) }}</div>
+{{- end }}
+<div class="intro">
+  <p class="stay">{{ .Params.stay }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{- with .Params.button }}
+  <p><a class="button" href="{{ index . 1 }}">{{ index . 0 }}</a></p>
+  {{- else }}
+  <p><a class="button" href="mailto:{{ site.Params.email }}?subject={{ replace (printf "Question about the %s" .Title) " " "%20" | safeURL }}">Ask about availability</a></p>
+  {{- end }}
+  {{- with .GetPage "manual" }}
+  <p><a href="{{ .RelPermalink }}">Staying with us? Open the guest manual</a></p>
+  {{- end }}
+</div>
+{{- with .Params.facts }}
+<dl class="facts">{{ range . }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl>
+{{- end }}
+{{- with .Params.units }}
+<div class="units">
+{{- range . }}
+  <section>
+    <h2>{{ .name }}</h2>
+    <p class="size">{{ .size }}</p>
+    {{- with .text }}
+    <p>{{ . }}</p>
+    {{- end }}
+    <ul>{{ range .points }}<li>{{ . }}</li>{{ end }}</ul>
+  </section>
+{{- end }}
+</div>
+{{- end }}
+{{- with .Params.gallery }}
+<div class="gallery">{{ range . }}{{ partial "photo.html" (dict "from" $ "name" (index . 0) "alt" (index . 1) "sizes" "(min-width: 44rem) 50vw, 100vw") }}{{ end }}</div>
+{{- end }}
+{{- with .Params.license }}<p class="license">{{ . }}</p>{{ end }}
+{{ end }}

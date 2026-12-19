@@ -1,0 +1,76 @@
+@font-face{font-family:Jost;src:url(../fonts/jost-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:light dark;
+  --page:#f6f8f9;--ink:#1d2a36;--soft:#566574;--line:#d3dae0;--link:#94480f;--navy:#22364f;--on-navy:#fff;
+  --felt:#17191c;--letters:#f4f0e4;--oak:#b87d45;--mark:#ffe08a;--mark-ink:#3a2c00;--side:clamp(1.25rem,5vw,4rem)}
+@media (prefers-color-scheme:dark){:root{--page:#131b24;--ink:#e6ebef;--soft:#a3b0bc;--line:#2e3b48;--link:#eba56b;--navy:#cfdcea;--on-navy:#131b24;--felt:#0a0c0e}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:1.125rem/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,.name,.stay,.button,.board,dt{font-family:Jost,Futura,"Century Gothic",sans-serif}
+h1{font-size:clamp(2.1rem,6vw,3.5rem);line-height:1.08;font-weight:600;letter-spacing:-.015em;margin:0 0 1.25rem;text-wrap:balance}
+h2{font-size:1.65rem;line-height:1.2;font-weight:600;margin:0 0 .5rem;text-wrap:balance}
+p,ul,ol,table{margin:0 0 1rem}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--link);text-underline-offset:.18em}
+a:focus-visible{outline:3px solid var(--oak);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:var(--page);padding:.5rem 1rem;z-index:2}
+.top{display:flex;flex-wrap:wrap;gap:.25rem 2rem;align-items:baseline;justify-content:space-between;padding:1.25rem var(--side)}
+.name{font-weight:600;font-size:1.3rem;color:var(--ink);text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:0 1.4rem}
+.top nav a{color:var(--ink);text-decoration:none;padding:.45rem 0;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a[aria-current]{border-color:var(--oak)}
+footer{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding:2.5rem var(--side);margin-top:3rem;border-top:1px solid var(--line)}
+.intro{padding:clamp(2rem,6vw,4.5rem) var(--side) 1.5rem;max-width:calc(44rem + 2*var(--side))}
+.stay{display:block;font-weight:500;color:var(--soft);margin:0 0 .4rem}
+.button{display:inline-block;background:var(--navy);color:var(--on-navy);text-decoration:none;font-weight:500;padding:.7rem 1.3rem;border-radius:4px;margin-top:.5rem}
+.button:hover{filter:brightness(1.15)}
+.homes{list-style:none;margin:0;padding:0 var(--side);display:grid;gap:2.5rem 3rem}
+.homes li{border-top:1px solid var(--line);padding-top:1.5rem}
+.homes li:first-child{border:0;padding:0}
+.homes a{color:inherit;text-decoration:none;display:block}
+.homes h2{font-size:2rem}.homes a:hover h2{color:var(--link)}
+.homes img{width:100%;aspect-ratio:21/10;object-fit:cover;margin-bottom:1.25rem}
+.homes p{margin:0}
+.hero img{width:100%;height:clamp(15rem,58vh,36rem);object-fit:cover;object-position:50% 70%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1.25rem 2rem;margin:1.5rem var(--side) 2.5rem;padding:1.5rem 0;border-block:1px solid var(--line)}
+.facts dt{color:var(--soft);font-size:1rem}.facts dd{margin:0;font-weight:600}
+.units{display:grid;gap:2.5rem 4rem;padding:1.5rem var(--side)}
+.units section{border-top:1px solid var(--line);padding-top:1.5rem}
+.units .size{font-weight:600}
+.units ul{padding-left:1.2rem}
+.gallery{display:grid;gap:.5rem;padding:0 var(--side)}
+.gallery img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.license{padding:1.5rem var(--side) 0;color:var(--soft);font-size:1rem}
+@media (min-width:44rem){.homes{grid-template-columns:1fr 1fr}.homes li:first-child{grid-column:1/-1}.units{grid-template-columns:1fr 1fr}.units section:only-child{grid-column:1/-1}.gallery{grid-template-columns:1fr 1fr}}
+/* the manual: a letter board like the one in the condo */
+.board{margin:0 var(--side);padding:clamp(1.25rem,4vw,2.75rem);color:var(--letters);border:.6rem solid var(--oak);border-radius:3px;
+  background:repeating-linear-gradient(var(--felt) 0 5px,#24272b 5px 6px);text-transform:uppercase;letter-spacing:.09em}
+.board h1{font-size:clamp(1.35rem,5vw,2.3rem);font-weight:500;letter-spacing:.11em;line-height:1.3;margin-bottom:1.5rem}
+.board dl{margin:0;display:grid;gap:.55rem}
+.board dl div{display:grid;grid-template-columns:8.5em 1fr;gap:.2rem 1rem}
+.board dt{opacity:.72}.board dd{margin:0;font-weight:500}
+.sheet{padding:2.5rem var(--side) 0;display:grid;gap:2rem 4rem}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.toc a{display:block;padding:.45rem .8rem;border:1px solid var(--line);border-radius:4px;color:var(--ink);text-decoration:none;line-height:1.3}
+.toc a:hover{border-color:var(--oak)}
+.sheet article{max-width:40rem;min-width:0}
+.sheet h2{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+.sheet h2:first-child{margin-top:0}
+.sheet img{margin:.5rem 0 1.25rem;width:100%;max-height:26rem;object-fit:cover;object-position:50% 62%}
+.sheet li{margin-bottom:.45rem}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
+.needed{background:var(--mark);color:var(--mark-ink);padding:.1em .35em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.needed::before{content:"Needed: ";font-weight:700}
+@media (min-width:60rem){.sheet{grid-template-columns:14rem minmax(0,1fr)}.toc{position:sticky;top:1.5rem;align-self:start}.toc ul{display:block}.toc a{border:0;padding:.3rem 0}.toc a:hover{color:var(--link)}}
+@media (max-width:30rem){.board dl div{grid-template-columns:1fr}.board dl{gap:.9rem}}
+@media print{
+  :root{--page:#fff;--ink:#000;--soft:#333;--line:#bbb;--link:#000;--navy:#000;color-scheme:light}
+  @page{margin:14mm}
+  .top,footer,.toc,.skip{display:none}
+  body{font-size:10.5pt;line-height:1.42}
+  .board,.sheet{margin:0;padding-inline:0}.sheet,.sheet article{display:block;max-width:none}
+  .board{padding:8mm;background:#fff;color:#000;border:2px solid #000}.board dt{opacity:1}
+  .sheet h2{margin-top:6mm;padding-top:3mm;break-after:avoid}.sheet img{display:none}
+  li,tr{break-inside:avoid}
+}
