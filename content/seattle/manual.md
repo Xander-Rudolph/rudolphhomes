@@ -26,9 +26,9 @@ The speed is about 36 Mbps.
 
 ## Heating and cooling {#heat}
 
-**Heat** comes from the long baseboard heaters under the windows. Keep curtains, bags and bedding off them.
+**Heat** comes from the long baseboard heaters under the windows. Turn it up or down with the knob in the living room, to the left of the couch. Keep curtains, bags and bedding off the heaters.
 
-There's a small tower heater in the hall closet. Plug it straight into the wall, not into a power strip, and turn it off when you go to bed or go out.
+There's also a space heater, in the hall closet. Plug it straight into the wall, not into a power strip, and turn it off when you go to bed or go out.
 
 **Cooling** comes from a rolling air conditioner.
 
@@ -72,7 +72,7 @@ There's a record player by the TV, and board games. You're welcome to use the de
 
 ## Beds, towels and cleaning {#beds}
 
-The bedroom has a queen bed, and the sofa in the living room opens into a second bed.
+The bedroom has a queen bed, and the couch in the living room opens into a second bed.
 
 Extra towels are on the shelves of the bedroom closet. The vacuum and mop are in the hall closet.
 
