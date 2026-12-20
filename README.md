@@ -25,6 +25,18 @@ Then open http://localhost:1313. The page updates as you save a file.
 The models are made in the private `house-model` repo (`build_site.sh`). They hold only the building and what is fixed in it: no furniture, cars, cameras
 or network equipment. Keep it that way. They are shown with [model-viewer](https://modelviewer.dev) 4.4.0 (`assets/js/`, Apache 2.0 license in `static/licenses/`).
 
+To replace a model: put the new file in `content/<property>/models/`, then renew its picture `photos/model-<name>.jpg`, which shows until the model has
+loaded: open the page with `./preview.sh`, wait for the model and take a screenshot of it before turning it. First view and limits are in the page's
+front matter (`target`, `orbit`, `min`, `max`, `fov`), in metres and degrees. The roof can't be taken off the outdoor model, because it has no inside.
+Thin dotted lines on walls in an automated screenshot come from a browser without a graphics card, not from the model.
+
+## The address
+
+https://welcome.rudolphhome.com. Two things make it work: a `CNAME` record for `welcome` that points to `xander-rudolph.github.io` (DNS only, so GitHub can
+get the certificate), and the custom domain under Settings, Pages. `static/CNAME` has no effect, since a GitHub Action publishes the site.
+Set the record first and the domain second: the old address starts forwarding at once. After a change of domain, run the "Publish the website"
+action again, or the pages look for their styles at the old path.
+
 ## This repo is public
 
 Never add door codes, Wi-Fi details, unit numbers, street addresses, personal phone numbers or anything about who lives where.
