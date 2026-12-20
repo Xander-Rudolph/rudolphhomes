@@ -18,22 +18,40 @@
 {{- with .Params.facts }}
 <dl class="facts">{{ range . }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl>
 {{- end }}
+{{- with .Params.model }}
+<div class="wide">{{ partial "model.html" (dict "from" $ "model" .) }}</div>
+{{- end }}
 {{- with .Params.units }}
-<div class="units">
+<div class="units{{ if $.Params.model }} stacked{{ end }}">
 {{- range . }}
   <section>
     <h2>{{ .name }}</h2>
-    <p class="size">{{ .size }}</p>
+    {{- with .size }}
+    <p class="size">{{ . }}</p>
+    {{- end }}
     {{- with .text }}
     <p>{{ . }}</p>
     {{- end }}
-    <ul>{{ range .points }}<li>{{ . }}</li>{{ end }}</ul>
+    {{- with .model }}{{ partial "model.html" (dict "from" $ "model" .) }}{{ end }}
+    {{- with .facts }}
+    <dl class="facts">{{ range . }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl>
+    {{- end }}
+    {{- with .points }}
+    <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    {{- end }}
+    {{- with .note }}
+    <p class="note">{{ . }}</p>
+    {{- end }}
   </section>
 {{- end }}
 </div>
 {{- end }}
 {{- with .Params.gallery }}
 <div class="gallery">{{ range . }}{{ partial "photo.html" (dict "from" $ "name" (index . 0) "alt" (index . 1) "sizes" "(min-width: 44rem) 50vw, 100vw") }}{{ end }}</div>
+{{- end }}
+{{- if .Params.model }}
+{{- $js := resources.Get "js/model-viewer.min.js" | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 {{- end }}
 {{- with .Params.license }}<p class="license">{{ . }}</p>{{ end }}
 {{ end }}
