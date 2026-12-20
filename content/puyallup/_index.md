@@ -19,7 +19,7 @@ model:
 units:
   - name: "5609"
     size: "2 bedrooms, 2 baths, garage"
-    text: "A renovated home on one floor. The kitchen has been expanded, with new cabinets and counters, a glass cooktop, a double oven and a deep sink under the window. New luxury vinyl plank flooring runs through the home. The living room has a vaulted ceiling and a black brick fireplace with a wood mantel, and a sliding glass door in the dining area opens to the patio and the lawn."
+    text: "A renovated home on one floor. The kitchen has been expanded, with new cabinets and counters, a glass cooktop, a double oven and a deep sink under the window. New luxury vinyl plank flooring runs through the home, with tile at the front door. The living room has a vaulted ceiling and a black brick fireplace with a wood mantel, and a sliding glass door in the dining area opens to the patio and the lawn."
     model:
       name: "5609"
       alt: "3D model of 5609 without its roof: living room with fireplace, open kitchen and dining area, two bedrooms, two baths and the garage"
@@ -39,6 +39,7 @@ units:
       - ["Pets", "OK"]
       - ["Parking", "Garage, plus two cars in the driveway"]
     points:
+      - "Refrigerator, dishwasher and microwave included"
       - "Living room, about 18 x 13 ft"
       - "Primary bedroom, about 13 x 13 ft, with its own bath and walk-in shower"
       - "Second bedroom, about 11 x 9 ft, with a wide closet"
