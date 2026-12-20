@@ -1,0 +1,11 @@
+{{- /* A 3D model to turn around. from: page, model: {name, alt, caption, target, orbit, min, max, fov, shadow, exposure} -> models/<name>.glb, with photos/model-<name>.jpg until it has loaded */ -}}
+{{- $m := .model -}}{{- $glb := .from.Resources.GetMatch (printf "models/%s.glb" $m.name) -}}
+{{- if not $glb }}{{ errorf "model %s not found in %s" $m.name .from.Path }}{{ end -}}
+{{- $img := .from.Resources.GetMatch (printf "photos/model-%s.jpg" $m.name) -}}
+<figure class="model">
+  <model-viewer src="{{ ($glb | fingerprint).RelPermalink }}" alt="{{ $m.alt }}" loading="lazy" camera-controls touch-action="pan-y" interaction-prompt="none"
+    camera-orbit="{{ $m.orbit }}" camera-target="{{ $m.target }}" min-camera-orbit="{{ $m.min }}" max-camera-orbit="{{ $m.max }}" min-field-of-view="10deg" max-field-of-view="{{ $m.fov }}" field-of-view="{{ $m.fov }}" shadow-intensity="{{ $m.shadow | default 0 }}" exposure="{{ $m.exposure }}" environment-image="legacy">
+    {{- with $img }}{{ $p := .Resize "1280x webp" }}<img slot="poster" src="{{ $p.RelPermalink }}" width="{{ $p.Width }}" height="{{ $p.Height }}" alt="{{ $m.alt }}" loading="lazy">{{ end }}
+  </model-viewer>
+  <figcaption>{{ $m.caption }}</figcaption>
+</figure>
