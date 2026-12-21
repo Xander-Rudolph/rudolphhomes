@@ -51,7 +51,7 @@ footer{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding:2.5rem var(--side);mar
 .guest-links{display:flex;gap:.5rem 1.25rem;flex-wrap:wrap}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1.25rem 2rem;margin:1.5rem var(--side) 2.5rem;padding:1.5rem 0;border-block:1px solid var(--line)}
 .facts dt{color:var(--soft);font-size:1rem}.facts dd{margin:0;font-weight:600}
-.units{display:grid;gap:2.5rem 4rem;padding:1.5rem var(--side)}
+.units{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem 4rem;padding:1.5rem var(--side)}
 .units section{border-top:1px solid var(--line);padding-top:1.5rem}
 .units .occupied{color:var(--soft)}.units .occupied h2{font-weight:500}.units .occupied p{margin:0}
 .units .size{font-weight:600}
@@ -62,7 +62,7 @@ footer{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding:2.5rem var(--side);mar
 .gallery a{cursor:zoom-in}
 .gallery a:hover{outline:2px solid var(--oak);outline-offset:3px}
 .license{padding:1.5rem var(--side) 0;color:var(--soft);font-size:1rem}
-@media (min-width:44rem){.units,.gallery{grid-template-columns:1fr 1fr}.units section:only-child{grid-column:1/-1}}
+@media (min-width:44rem){.units,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.units section:only-child{grid-column:1/-1}}
 @media (min-width:56rem){
   .homes,.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
   .overview{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -79,6 +79,13 @@ footer{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding:2.5rem var(--side);mar
   .top nav{width:100%;font-size:1rem;justify-content:space-between}
   .masthead h1{font-size:clamp(2.5rem,9.6vw,3rem)}
 }
+/* an available home gets more room than an occupied one beside it */
+@media (min-width:56rem){
+  .units:has(.occupied + section:not(.occupied)){grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  .units:has(section:not(.occupied) + .occupied){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  .units:has(.occupied) ul{columns:2;column-gap:2.5rem}
+  .units:has(.occupied) li{break-inside:avoid}
+}
 /* 3D models */
 .wide{padding:0 var(--side) 1.5rem}
 .model{margin:0 0 1.5rem}
@@ -87,8 +94,6 @@ model-viewer img{width:100%;height:100%;object-fit:contain}
 model-viewer:focus-visible{outline:3px solid var(--oak);outline-offset:3px}
 .model figcaption,.note{color:var(--soft);font-size:1rem}
 .model figcaption{margin-top:.5rem}
-.units.stacked{grid-template-columns:minmax(0,1fr)}
-.units.stacked section>p,.units.stacked section>ul{max-width:44rem}
 /* the manual: a letter board like the one in the condo */
 .board{margin:0 var(--side);padding:clamp(1.25rem,4vw,2.75rem);color:var(--letters);border:.6rem solid var(--oak);border-radius:3px;
   background:repeating-linear-gradient(var(--felt) 0 5px,#24272b 5px 6px);text-transform:uppercase;letter-spacing:.09em}

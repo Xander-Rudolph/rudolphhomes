@@ -10,8 +10,10 @@ build: {publishResources: false}
 hero: model-outdoor
 heroAlt: "Illustrated overhead view of the Puyallup duplex and its two garages"
 heroCaption: "3D model of the property"
-archive:
-  - https://ssl.cdn-redfin.com/photo/1/bigphoto/762/1899762_0.jpg
+# Google Street View, shown on this page only. The home page card uses the hero picture.
+streetView:
+  title: "Google Street View of the Puyallup duplex"
+  src: "https://www.google.com/maps/embed?pb=!4v1766275200000!6m8!1m7!1sW7X1ReXMcTeiPsoWW-fgZg!2m2!1d47.187722!2d-122.3535813!3f347.26!4f-5.88!5f0.78"
 model:
   name: outdoor
   alt: "3D model of the duplex from the street: one long single-story building with a garage for each home, lawns and trees"

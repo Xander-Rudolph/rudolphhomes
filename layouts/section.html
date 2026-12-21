@@ -4,10 +4,10 @@
 {{- /* the first archive photo is the cover, unless Street View takes its place */}}
 {{- $photos := $archive }}{{ if not .Params.streetView }}{{ $photos = after 1 $archive }}{{ end }}
 <div class="overview">
-{{- if and .Params.model (not $archive) }}
-  {{ partial "model.html" (dict "from" . "model" .Params.model) }}
-{{- else if .Params.streetView }}
+{{- if .Params.streetView }}
   <figure class="cover"><iframe src="{{ .Params.streetView.src }}" title="{{ .Params.streetView.title }}" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></figure>
+{{- else if and .Params.model (not $archive) }}
+  {{ partial "model.html" (dict "from" . "model" .Params.model) }}
 {{- else }}
   {{ partial "cover.html" (dict "page" . "sizes" "(min-width: 56rem) 46vw, 90vw") }}
 {{- end }}
@@ -32,11 +32,11 @@
 {{- with .Params.facts }}
 <dl class="facts">{{ range . }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl>
 {{- end }}
-{{- if and .Params.model $archive }}
+{{- if and .Params.model (or $archive .Params.streetView) }}
 <div class="wide">{{ partial "model.html" (dict "from" . "model" .Params.model) }}</div>
 {{- end }}
 {{- with .Params.units }}
-<div class="units{{ if $.Params.model }} stacked{{ end }}">
+<div class="units">
 {{- range . }}
   {{- if eq .available false }}
   <section class="occupied">
