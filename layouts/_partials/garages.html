@@ -1,0 +1,14 @@
+{{- /* Table of nearby garages. Context: the page whose front matter holds `garages`. */ -}}
+<table class="garages">
+  <thead><tr><th scope="col">Garage</th><th scope="col">Hours</th><th scope="col">Rates</th></tr></thead>
+  <tbody>
+    {{- range .Params.garages }}
+    <tr>
+      <td><a href="{{ .url }}">{{ .name }}</a><br>{{ .address }}<br>{{ .walk }}</td>
+      <td>{{ .hours }}</td>
+      <td>{{ .rates }}</td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+<p class="note">Rates were checked in {{ .Params.garagesChecked }} and may no longer be accurate. Distances are approximate. Confirm the price, hours and overnight access with the garage before you park. We don't run these garages.</p>

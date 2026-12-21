@@ -12,9 +12,9 @@
     <a href="{{ .RelPermalink }}">
       {{ partial "cover.html" (dict "page" . "sizes" "(min-width: 56rem) 30vw, 90vw") }}
       <span class="stay">{{ .Params.stay }}</span>
-      <h2>{{ .Title }} <span aria-hidden="true">→</span></h2>
+      <h2>{{ index (split .Title " ") 0 }} <span aria-hidden="true">→</span></h2>
       <p class="details">{{ .Params.details }}</p>
-      <p>{{ .Params.summary }}</p>
+      <p>{{ if partial "vacant.html" . }}{{ .Params.summary }}{{ else }}Currently unavailable{{ end }}</p>
     </a>
   </li>
 {{- end }}
