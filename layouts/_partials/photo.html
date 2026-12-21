@@ -1,6 +1,8 @@
-{{- $img := .from.Resources.GetMatch (printf "photos/%s.jpg" .name) -}}
+{{- $img := or .image (.from.Resources.GetMatch (printf "photos/%s.jpg" .name)) -}}
 {{- if not $img }}{{ errorf "photo %s not found in %s" .name .from.Path }}{{ end -}}
 {{- $set := slice -}}
 {{- range slice 480 960 1440 }}{{ if le . $img.Width }}{{ $r := $img.Resize (printf "%dx webp" .) }}{{ $set = $set | append (printf "%s %dw" $r.RelPermalink .) }}{{ end }}{{ end -}}
 {{- $mid := $img.Resize "960x jpg" -}}
+{{- if .zoom }}<a href="{{ ($img.Fit "1440x2160 webp").RelPermalink }}">{{ end -}}
 <img src="{{ $mid.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes }}" width="{{ $mid.Width }}" height="{{ $mid.Height }}" alt="{{ .alt }}"{{ if not .eager }} loading="lazy"{{ end }}>
+{{- if .zoom }}</a>{{ end -}}

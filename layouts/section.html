@@ -1,10 +1,15 @@
 {{ define "main" }}
-{{- with .Params.hero }}
-<div class="hero">{{ partial "photo.html" (dict "from" $ "name" . "alt" $.Params.heroAlt "sizes" "100vw" "eager" true) }}</div>
+{{- $archive := partialCached "archive.html" . .Path }}
+<div class="overview">
+{{- if and .Params.model (not $archive) }}
+  {{ partial "model.html" (dict "from" . "model" .Params.model) }}
+{{- else }}
+  {{ partial "cover.html" (dict "page" . "sizes" "(min-width: 56rem) 46vw, 90vw") }}
 {{- end }}
 <div class="intro">
   <p class="stay">{{ .Params.stay }}</p>
   <h1>{{ .Title }}</h1>
+  <p class="details">{{ .Params.details }}</p>
   {{ .Content }}
   {{- with .Params.button }}
   <p><a class="button" href="{{ index . 1 }}">{{ index . 0 }}</a></p>
@@ -12,14 +17,15 @@
   <p><a class="button" href="mailto:{{ site.Params.email }}?subject={{ replace (printf "Question about the %s" .Title) " " "%20" | safeURL }}">Ask about availability</a></p>
   {{- end }}
   {{- with .GetPage "manual" }}
-  <p><a href="{{ .RelPermalink }}">Staying with us? Open the guest manual</a></p>
+  <p class="guest-links"><a href="{{ .RelPermalink }}">Guest manual</a> <a href="{{ .RelPermalink }}#downtown">Downtown scavenger hunt</a></p>
   {{- end }}
+</div>
 </div>
 {{- with .Params.facts }}
 <dl class="facts">{{ range . }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl>
 {{- end }}
-{{- with .Params.model }}
-<div class="wide">{{ partial "model.html" (dict "from" $ "model" .) }}</div>
+{{- if and .Params.model $archive }}
+<div class="wide">{{ partial "model.html" (dict "from" . "model" .Params.model) }}</div>
 {{- end }}
 {{- with .Params.units }}
 <div class="units{{ if $.Params.model }} stacked{{ end }}">
@@ -33,9 +39,6 @@
     <p>{{ . }}</p>
     {{- end }}
     {{- with .model }}{{ partial "model.html" (dict "from" $ "model" .) }}{{ end }}
-    {{- with .facts }}
-    <dl class="facts">{{ range . }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl>
-    {{- end }}
     {{- with .points }}
     <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
     {{- end }}
@@ -46,8 +49,30 @@
 {{- end }}
 </div>
 {{- end }}
-{{- with .Params.gallery }}
-<div class="gallery">{{ range . }}{{ partial "photo.html" (dict "from" $ "name" (index . 0) "alt" (index . 1) "sizes" "(min-width: 44rem) 50vw, 100vw") }}{{ end }}</div>
+{{- if or .Params.gallery (gt (len $archive) 1) }}
+<section class="tour">
+  {{- if $archive }}
+  <h2>From the 2022 sale listing</h2>
+  <p>These earlier photos may show either home in the duplex. Finishes and furnishings may have changed.</p>
+  {{- else }}
+  <h2>Inside the condo</h2>
+  {{- end }}
+  <div class="gallery">
+    {{- $sizes := "(min-width: 56rem) 30vw, (min-width: 44rem) 44vw, 90vw" }}
+    {{- range .Params.gallery }}
+      {{ partial "photo.html" (dict "from" $ "name" (index . 0) "alt" (index . 1) "sizes" $sizes "zoom" true) }}
+    {{- end }}
+    {{- range $i, $img := .Resources.Match "photos/airbnb-*.jpg" }}
+      {{ partial "photo.html" (dict "image" . "alt" (printf "Seattle condo, additional Airbnb photo %d" (add $i 1)) "sizes" $sizes "zoom" true) }}
+    {{- end }}
+    {{- range $i, $img := after 1 $archive }}
+      <a href="{{ .RelPermalink }}"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Title }}, 2022 listing photo {{ add $i 2 }}" loading="lazy"></a>
+    {{- end }}
+  </div>
+  {{- with .Params.button }}
+  <p><a href="{{ index . 1 }}?modal=PHOTO_TOUR_SCROLLABLE">View the full photo tour on Airbnb ↗</a></p>
+  {{- end }}
+</section>
 {{- end }}
 {{- if .Params.model }}
 {{- $js := resources.Get "js/model-viewer.min.js" | fingerprint }}

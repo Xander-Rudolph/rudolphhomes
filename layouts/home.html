@@ -1,15 +1,19 @@
 {{ define "main" }}
-<div class="intro">
-  <h1>{{ .Params.headline }}</h1>
-  {{ .Content }}
+<div class="masthead">
+  <div class="intro">
+    <p class="stay">Washington rentals</p>
+    <h1>{{ .Params.headline }}</h1>
+    {{ .Content }}
+  </div>
 </div>
 <ul class="homes">
 {{- range site.Sections.ByWeight }}
   <li>
     <a href="{{ .RelPermalink }}">
-      {{- with .Params.hero }}{{ partial "photo.html" (dict "page" $.Page "from" (site.GetPage "/seattle") "name" . "alt" "" "sizes" "(min-width: 60rem) 58rem, 100vw") }}{{ end }}
+      {{ partial "cover.html" (dict "page" . "sizes" "(min-width: 56rem) 30vw, 90vw") }}
       <span class="stay">{{ .Params.stay }}</span>
-      <h2>{{ .Title }}</h2>
+      <h2>{{ .Title }} <span aria-hidden="true">→</span></h2>
+      <p class="details">{{ .Params.details }}</p>
       <p>{{ .Params.summary }}</p>
     </a>
   </li>

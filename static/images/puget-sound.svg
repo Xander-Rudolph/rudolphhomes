@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 520">
+  <title>Seattle skyline and Mount Rainier across Puget Sound</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#b7d9df"/><stop offset=".48" stop-color="#ffecd1"/><stop offset=".74" stop-color="#f7c099"/>
+    </linearGradient>
+    <linearGradient id="bay" x2=".1" y2="1">
+      <stop stop-color="#b1d1d0"/><stop offset="1" stop-color="#558c9d"/>
+    </linearGradient>
+    <linearGradient id="haze">
+      <stop stop-color="#f5f2e9"/><stop offset=".4" stop-color="#f5f2e9"/>
+      <stop offset=".57" stop-color="#fff3df" stop-opacity="0"/>
+    </linearGradient>
+    <g id="fir">
+      <path d="M-2 3V-22l-19 4 11-13-7 1 11-13-9 3 10-15-6 1 7-10-5 1 7-14-4 1 6-22 6 22-4-1 7 14-5-1 7 10-6-1 10 15-9-3 11 13-7-1 11 13-19-4V3Z"/>
+    </g>
+    <g id="grove">
+      <use xlink:href="#fir" transform="scale(.64)"/><use xlink:href="#fir" x="18"/>
+      <use xlink:href="#fir" transform="translate(35) scale(.73)"/><use xlink:href="#fir" transform="translate(52) scale(.85)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v520H0z"/>
+  <circle cx="951" cy="204" r="88" fill="#fff7d5"/>
+  <g fill="#fffaf0" opacity=".62">
+    <path d="M540 152q93-4 151-15t147 0l70 4-83 8-120 2zM1317 110l132-12 76-13 75 5v20z"/>
+    <path d="M702 183l155-7 86 4-68 4zM1120 113l69-12 44 2 20 5 86 4z"/>
+  </g>
+  <!-- Snowfields and the Cascade foothills -->
+  <path fill="#9aaebd" d="m874 307 140-47 75-32 60-23 57-37 29-27 35-7 30 5 28 21 27 10 44 48 25 10 59 31 117 29v84H874z"/>
+  <path fill="#fff3e2" d="m1053 248 96-43 57-37 29-27 35-7 30 5 28 21 27 10 44 48-53-33-3 8-42-38 23 40-38-33 11 42-22-36-9-25-16 38-38 40 22-41-64 47 26-30-55 29 21-17z"/>
+  <path fill="#d9d9d4" d="m1168 229 45-32-24 30-34 10zm72-7 23-57-7 41zm103-17-11-17 41 42z"/>
+  <path fill="#8aa6ac" d="m600 306 130-31 44 6 41-15 59 9 99-25 128 14 107-18 41 8 149-28 81 21 121-48v185H600z"/>
+  <path fill="#62858f" d="m551 295 127-9 249 37 180-32 78 15 160-47 57 2 90-30 108-14v157H551z"/>
+  <path fill="#3c6973" d="M1240 348q112-55 159-49t201-72v151h-360z"/>
+  <!-- The downtown waterfront -->
+  <path fill="#486f7d" d="M798 356v-39h19v-18h14v-20h22v16h35v-68h21v43h12v-15h27v51h21V198h28v40h27v-21h12v-23h20v87h15v-35h30v-21h17v68h30v-36h18v59h36v-12h23v-29h15v30h14v54z"/>
+  <g fill="#264f60">
+    <path d="M730 354h29v-22h26v-27h14v-36h12v29h22v36h20v-24h20v-48h25v22h22v-51h15v-9h7v8h11v59h15v-33h24v23h14v-94h4v-7h23v8h4v71h10v42h17V173h5v-11h27v11h4v129h18v-53h24v45h15v-73h30v69h8v-19h21v43h29v-22h13v30h42v31h67v14H730z"/>
+    <path d="M835 327q10-48 10-84t-9-57h5q8 20 8 55l-2 46 4 40zM868 327q-13-47-13-84t10-57h-5q-9 23-9 57l2 46-2 38z"/>
+    <path d="m850 111 3 44 6 9 18 7-7 5-6 10h-27l-6-10-8-5 19-7 5-9z"/>
+    <path d="m821 177 59-1-29 6z"/>
+  </g>
+  <path fill="#f7ca90" d="M832 172h37l-3 3h-31zM880 274h3v26h-3zm8 0h3v26h-3zm124-80h3v48h-3zm8 0h3v48h-3zm49-17h4v74h-4zm94 50h3v36h-3zm8 0h3v36h-3z"/>
+  <path fill="#183f4e" d="M630 342h173v-9h24v-14h62v-8h23v23h20v-14h33v-21h37v35h14v-17h56v-14h10v-22h21v43h12v-14h46v12h22v-9h37v30h99v13h281v39H630z"/>
+  <g transform="translate(1242 326)" fill="none" stroke="#eff0df" stroke-width="2">
+    <circle r="26"/><circle r="24" stroke-dasharray="1 4" stroke-width="4"/>
+    <path d="M-11 30 0 0l11 30M0-26V26M-26 0h52M-18-18l36 36m0-36-36 36" stroke-width="1.4"/>
+  </g>
+  <path fill="url(#bay)" d="M0 359h1600v161H0z"/>
+  <path fill="#ffffe3" opacity=".63" d="M620 364h505l-181 5zm126 14 267-2 45 3-185 4zm102 25 142-6 112 4zm55 13 101-4-23 7-97 1zm147 15-187 6 62-8zm62-41 261-6-30 5zm-73 80-214 12 66-9zm-570-16 334-7-61 9z"/>
+  <path fill="#568998" d="m1162 376 358-5-244 8zm-96 34 122-5 63 4zm135 35 173-8 24 5zm-528-21 166-3-37 5zm232 76 213-6-80 7z"/>
+  <!-- A double-ended ferry -->
+  <g transform="translate(1128 428)">
+    <path fill="#eff1df" d="M-63-9h13v-12h16v-7h8v-5h10v5h31v-5h10v5h8v7h16v12h14l-9 10H-54z"/>
+    <path fill="#25575b" d="M-67-6H67L55 2H-55zM-52-23H52v4H-52zm28-13h6v8h-6zm41 0h6v8h-6z"/>
+    <path stroke="#254f60" stroke-width="5" stroke-dasharray="5 3" d="M-45-14h90"/>
+    <path fill="#d2e3d8" d="M-62 3h135L38 6H-90Z"/>
+  </g>
+  <g fill="none" stroke="#315860" stroke-width="3" stroke-linecap="round">
+    <path d="M729 161q12-2 18 7 3-10 17-12m21-28q8-1 12 5 3-7 11-8m571 30q10-2 15 6 4-8 13-8"/>
+  </g>
+  <g fill="#295758">
+    <use xlink:href="#grove" transform="translate(1350 373) scale(1.24)"/>
+    <use xlink:href="#grove" transform="translate(1445 352) scale(1.55)"/>
+    <use xlink:href="#grove" transform="translate(1530 326) scale(2.26)"/>
+    <path d="m1268 391 180-60 152-64v135z"/>
+  </g>
+  <g fill="#153e44">
+    <path d="m1163 520 113-26 152-27 77-50 95-36v139z"/>
+    <use xlink:href="#grove" transform="translate(1305 504) scale(1.44)"/>
+    <use xlink:href="#grove" transform="translate(1430 492) scale(2.5)"/>
+    <use xlink:href="#fir" transform="translate(1543 479) scale(3.9)"/>
+    <use xlink:href="#fir" transform="translate(1600 505) scale(3.2)"/>
+  </g>
+  <path fill="url(#haze)" d="M0 0h1600v520H0z"/>
+</svg>

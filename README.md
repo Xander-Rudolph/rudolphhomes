@@ -8,9 +8,13 @@ Built with [Hugo](https://gohugo.io): you edit the text files in `content/`, and
 |---|---|
 | Front page, About us | `content/_index.md`, `content/aboutus.md` |
 | A property | `content/seattle/_index.md`, `content/shoreline/_index.md`, `content/puyallup/_index.md` |
-| Guest manual | `content/seattle/manual.md` |
+| Guest manual and downtown scavenger hunt | `content/seattle/manual.md` (edit the stops under `walk`) |
 | Photos | `content/seattle/photos/` |
 | 3D models of the Puyallup duplex | `content/puyallup/models/`, with a picture of each in `content/puyallup/photos/` |
+
+The duplex pages list selected 2022 sale photos under `archive`. Hugo fetches and resizes them when building the site. If a photo is unavailable, the build skips it. Remove the list to use the Shoreline illustration or Puyallup model alone.
+
+Additional condo photos named `airbnb-*.jpg` appear in the Seattle gallery automatically. To give one a specific order and description, rename it without the prefix and add it to `gallery` in `content/seattle/_index.md`.
 
 ## See it on your computer
 

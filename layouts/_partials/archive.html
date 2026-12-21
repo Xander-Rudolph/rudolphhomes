@@ -1,0 +1,13 @@
+{{- /* Cache the listing photos for this build. A missing or invalid image
+       must never prevent the homes or the guest manual from publishing. */ -}}
+{{- $photos := slice -}}
+{{- range .Params.archive -}}
+  {{- with (try (resources.GetRemote .)).Value -}}
+    {{- with (try (.Fit "1440x1440 webp")).Value -}}
+      {{- $photos = $photos | append . -}}
+      {{- continue -}}
+    {{- end -}}
+  {{- end -}}
+  {{- warnf "Skipping unavailable listing photo for %s (%s)" $.Title . -}}
+{{- end -}}
+{{- return $photos -}}
