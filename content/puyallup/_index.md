@@ -60,6 +60,18 @@ units:
     note: "Room dimensions and 3D models are approximate. Please confirm measurements before buying or moving furniture."
   - name: "5611"
     available: false
+    # shown even while the home is occupied: the model has no furniture or belongings
+    model:
+      name: "5611"
+      alt: "3D model of 5611 without its roof: the mirror image of 5609, with living room, open kitchen and dining area, two bedrooms, two baths and the garage"
+      caption: "5611 with the roof off. Drag to turn it, scroll or pinch to zoom."
+      target: "6.91m 0.5m 8m"
+      orbit: "-14deg 36deg 30m"
+      min: "auto 0deg 5m"
+      max: "auto 80deg 34m"
+      fov: "32deg"
+      shadow: 0.7
+      exposure: 0.8
 ---
 Set on a quiet cul-de-sac, these single-story homes have mirror-image floor plans, individual garages and a shared backyard lawn.
 

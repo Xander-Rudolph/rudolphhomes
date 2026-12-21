@@ -14,7 +14,7 @@ Built with [Hugo](https://gohugo.io): you edit the text files in `content/`, and
 
 The Shoreline page lists selected 2022 sale photos under `archive`. Hugo fetches and resizes them when building the site. If a photo is unavailable, the build skips it.
 
-Each home under `units` has an `available` line. `false` greys the home out and hides its details; `true` shows them again. When every home on a page is `false`, the interior photos are hidden too and the home page card says "Currently unavailable".
+Each home under `units` has an `available` line. `false` greys the home out and hides its details; `true` shows them again. A home's `model` always shows, because it holds no furniture or belongings. When every home on a page is `false`, the interior photos are hidden too and the home page card says "Currently unavailable".
 
 The duplex pages open with Google Street View. To change the view, use Share, then Embed a map in Google Maps, and put the `src` address under `streetView` in the property's `_index.md`. The home page shows the Shoreline illustration and the Puyallup model picture instead.
 
@@ -50,5 +50,5 @@ action again, or the pages look for their styles at the old path.
 ## This repo is public
 
 Never add door codes, Wi-Fi details, unit numbers, street addresses, personal phone numbers or anything about who lives where.
-One exception: the house numbers of the Puyallup duplex, on the page and on the models, because the homes are listed for rent there. The street stays out.
+One exception: the addresses of the Shoreline and Puyallup duplexes, in Street View and on the models, so renters can see where the homes are. The condo's address stays out.
 Guests get those in their Airbnb messages or find them in the condo.

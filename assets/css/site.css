@@ -81,11 +81,15 @@ footer{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding:2.5rem var(--side);mar
 }
 /* an available home gets more room than an occupied one beside it */
 @media (min-width:56rem){
-  .units:has(.occupied + section:not(.occupied)){grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
-  .units:has(section:not(.occupied) + .occupied){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  .units:not(.paired):has(.occupied + section:not(.occupied)){grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  .units:not(.paired):has(section:not(.occupied) + .occupied){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
   .units:has(.occupied) ul{columns:2;column-gap:2.5rem}
   .units:has(.occupied) li{break-inside:avoid}
 }
+.units .model{margin-top:1rem}
+.units .more{border:0;padding:0}.more h3{font-size:1.35rem;margin:0 0 .5rem}
+.paired{row-gap:1.5rem}
+@media (min-width:44rem){.paired .more{grid-column:1/-1;order:1}}
 /* 3D models */
 .wide{padding:0 var(--side) 1.5rem}
 .model{margin:0 0 1.5rem}

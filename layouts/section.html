@@ -36,12 +36,15 @@
 <div class="wide">{{ partial "model.html" (dict "from" . "model" .Params.model) }}</div>
 {{- end }}
 {{- with .Params.units }}
-<div class="units">
+{{- /* one home open and one occupied, both with a model: the models sit side by side and the open home's details run below them */}}
+{{- $paired := and $open (where . "available" false) (eq (len (where . "model" "!=" nil)) (len .)) }}
+<div class="units{{ if $paired }} paired{{ end }}">
 {{- range . }}
   {{- if eq .available false }}
   <section class="occupied">
     <h2>{{ .name }}</h2>
     <p>Currently unavailable</p>
+    {{- with .model }}{{ partial "model.html" (dict "from" $ "model" .) }}{{ end }}
   </section>
   {{- continue }}
   {{- end }}
@@ -50,10 +53,16 @@
     {{- with .size }}
     <p class="size">{{ . }}</p>
     {{- end }}
+    {{- if $paired }}
+    {{- with .model }}{{ partial "model.html" (dict "from" $ "model" .) }}{{ end }}
+  </section>
+  <section class="more">
+    <h3>About {{ .name }}</h3>
+    {{- end }}
     {{- with .text }}
     <p>{{ . }}</p>
     {{- end }}
-    {{- with .model }}{{ partial "model.html" (dict "from" $ "model" .) }}{{ end }}
+    {{- if not $paired }}{{ with .model }}{{ partial "model.html" (dict "from" $ "model" .) }}{{ end }}{{ end }}
     {{- with .points }}
     <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
     {{- end }}
