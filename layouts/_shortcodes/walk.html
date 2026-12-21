@@ -1,0 +1,19 @@
+<div class="walk">
+  <div class="walk-status" hidden>
+    <strong role="status"></strong>
+    <button type="button">Start over</button>
+    <progress value="0" max="{{ len .Page.Params.walk }}" aria-label="Stops completed"></progress>
+    <small>Check off each find. Your progress stays in this browser.</small>
+  </div>
+  <ol>
+    {{- range .Page.Params.walk }}
+    <li>
+      <label><input type="checkbox" value="{{ .id }}"><span>{{ .goal }}</span></label>
+      <p>{{ .clue }}</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query={{ .place }},+Seattle,+WA" aria-label="Map for {{ .place }}">{{ .place }} ↗</a>
+    </li>
+    {{- end }}
+  </ol>
+</div>
+{{- $js := resources.Get "js/walk.js" | minify | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

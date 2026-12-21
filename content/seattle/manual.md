@@ -1,6 +1,6 @@
 ---
 title: "Guest manual"
-description: "How everything works in the Seattle condo."
+description: "Settle into the Seattle condo, plan your trip and take a five-stop scavenger hunt from Pike Place Market to the waterfront."
 layout: manual
 noindex: true
 sitemap: {disable: true}
@@ -9,6 +9,27 @@ board:
   - ["Quiet", "10 PM to 8 AM"]
   - ["Check-out", "11 AM"]
   - ["Emergency", "911"]
+walk:
+  - id: rachel
+    goal: "Find the bronze pig"
+    clue: "Look under the big red clock at Pike Place Market. The piggy bank has a name. Say hello to Rachel!"
+    place: "Rachel the Piggy Bank, Pike Place Market"
+  - id: bay
+    goal: "Spot a boat on Elliott Bay"
+    clue: "Head to the MarketFront and follow Overlook Walk toward the water. Pick a boat and guess where it's going. There's an elevator down to the waterfront."
+    place: "Overlook Walk"
+  - id: jellyfish
+    goal: "Meet a giant jellyfish"
+    clue: "Walk south past the aquarium to Pier 58. Find the jellyfish tall enough to climb inside and count its tentacles."
+    place: "Pier 58 Waterfront Park"
+  - id: wheel
+    goal: "Hold the Great Wheel in your hand"
+    clue: "At Pier 57, take a photo with your palm out. Line up the wheel so it looks like it's resting on your hand."
+    place: "Seattle Great Wheel"
+  - id: hammer
+    goal: "Strike a pose"
+    clue: "Head uphill to the Seattle Art Museum. Match the pose of the towering Hammering Man outside the entrance."
+    place: "Hammering Man, Seattle Art Museum"
 ---
 ## Getting in {#getting-in}
 
@@ -96,6 +117,12 @@ The deck is for everyone in the building, with tables, benches and a wide view o
 **To the airport by train:** walk to Westlake Station and take the 1 Line toward the airport. The ride is about 40 minutes. [Check times and fares with Sound Transit](https://www.soundtransit.org/ride-with-us/routes-schedules/1-line).
 
 **Parking:** the condo has no space and no visitor pass. Street parking is mostly limited to 2 to 4 hours, so read the signs.
+
+## Downtown scavenger hunt {#downtown}
+
+Start at Pike Place Market, about a 15- to 20-minute walk from the condo. Follow the waterfront to the Great Wheel, then head back uphill for one last find. All five stops are outdoors and you won't need a ticket.
+
+{{< walk >}}
 
 ## House rules {#rules}
 

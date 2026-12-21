@@ -8,9 +8,13 @@ Built with [Hugo](https://gohugo.io): you edit the text files in `content/`, and
 |---|---|
 | Front page, About us | `content/_index.md`, `content/aboutus.md` |
 | A property | `content/seattle/_index.md`, `content/shoreline/_index.md`, `content/puyallup/_index.md` |
-| Guest manual | `content/seattle/manual.md` |
+| Guest manual and downtown scavenger hunt | `content/seattle/manual.md` (edit the stops under `walk`) |
 | Photos | `content/seattle/photos/` |
 | 3D models of the Puyallup duplex | `content/puyallup/models/`, with a picture of each in `content/puyallup/photos/` |
+
+The duplex pages list selected 2022 sale photos under `archive`. Hugo fetches and resizes them when building the site. If a photo is unavailable, the build skips it. Remove the list to use the Shoreline illustration or Puyallup model alone.
+
+Additional condo photos named `airbnb-*.jpg` appear in the Seattle gallery automatically. To give one a specific order and description, rename it without the prefix and add it to `gallery` in `content/seattle/_index.md`.
 
 ## See it on your computer
 
@@ -24,6 +28,18 @@ Then open http://localhost:1313. The page updates as you save a file.
 
 The models are made in the private `house-model` repo (`build_site.sh`). They hold only the building and what is fixed in it: no furniture, cars, cameras
 or network equipment. Keep it that way. They are shown with [model-viewer](https://modelviewer.dev) 4.4.0 (`assets/js/`, Apache 2.0 license in `static/licenses/`).
+
+To replace a model: put the new file in `content/<property>/models/`, then renew its picture `photos/model-<name>.jpg`, which shows until the model has
+loaded: open the page with `./preview.sh`, wait for the model and take a screenshot of it before turning it. First view and limits are in the page's
+front matter (`target`, `orbit`, `min`, `max`, `fov`), in metres and degrees. The roof can't be taken off the outdoor model, because it has no inside.
+Thin dotted lines on walls in an automated screenshot come from a browser without a graphics card, not from the model.
+
+## The address
+
+https://welcome.rudolphhome.com. Two things make it work: a `CNAME` record for `welcome` that points to `xander-rudolph.github.io` (DNS only, so GitHub can
+get the certificate), and the custom domain under Settings, Pages. `static/CNAME` has no effect, since a GitHub Action publishes the site.
+Set the record first and the domain second: the old address starts forwarding at once. After a change of domain, run the "Publish the website"
+action again, or the pages look for their styles at the old path.
 
 ## This repo is public
 

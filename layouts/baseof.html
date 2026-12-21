@@ -17,12 +17,18 @@
 <body class="{{ .Layout | default .Kind }}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="name" href="{{ site.Home.RelPermalink }}">Rudolph Homes</a>
+  <a class="name" href="{{ site.Home.RelPermalink }}">
+    <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round">
+      <path d="M1 16 17 3l16 13M6 15v15h22V15"/>
+      <path d="M17 11 10 24h14z" fill="var(--oak)" stroke="none"/><path d="M17 23v6" stroke="var(--oak)"/>
+    </svg>
+    Rudolph Homes
+  </a>
   <nav aria-label="Main">
     {{- range site.Sections.ByWeight }}
     <a href="{{ .RelPermalink }}"{{ if eq . $.CurrentSection }} aria-current="true"{{ end }}>{{ index (split .Title " ") 0 }}</a>
     {{- end }}
-    <a href="{{ site.Params.rentURL }}">Pay rent</a>
+    <a href="{{ site.Params.rentURL }}">Pay rent <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 <main id="main">

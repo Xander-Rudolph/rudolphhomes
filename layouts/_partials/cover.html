@@ -1,0 +1,16 @@
+{{- $page := .page -}}
+{{- $archive := partialCached "archive.html" $page $page.Path -}}
+{{- $caption := $page.Params.heroCaption -}}
+<figure class="cover">
+  {{- if $archive }}
+    {{- $photo := index $archive 0 }}
+    <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ $page.Title }} in the 2022 sale listing">
+    {{- $caption = "2022 listing photo" }}
+  {{- else }}{{ with $page.Params.hero }}
+    {{ partial "photo.html" (dict "from" $page "name" . "alt" $page.Params.heroAlt "sizes" $.sizes "eager" true) }}
+  {{- else with $page.Params.illustration }}
+    <img src="{{ . | relURL }}" alt="{{ $page.Params.illustrationAlt }}" width="960" height="640">
+    {{- $caption = $page.Params.illustrationCaption }}
+  {{- end }}{{ end }}
+  {{- with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 640">
+  <title>Sunset over Richmond Beach in Shoreline, Washington</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#74afc0"/><stop offset=".35" stop-color="#fbd9b3"/><stop offset=".6" stop-color="#ec966a"/>
+    </linearGradient>
+    <linearGradient id="water" x2=".15" y2="1">
+      <stop stop-color="#f9c294"/><stop offset=".34" stop-color="#a3c5c0"/><stop offset="1" stop-color="#286478"/>
+    </linearGradient>
+    <g id="cedar">
+      <path d="M-3 8V-35l-38 9 20-20-13 3 20-25-15 6 16-24-12 3 17-24-11 2 12-26-6 3 10-19 3-24 9 41-4-2 12 27-8-2 15 24-12-3 16 24-15-6 21 25-14-3 21 20-38-9V8Z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v640H0z"/>
+  <circle cx="584" cy="296" r="98" fill="#fff3cd"/>
+  <path fill="#ffedcd" opacity=".65" d="m89 188 154-15 67 3 92 12zm283-56 66-11 58 6 195 7zm293 78 94-20 160 9-85 5z"/>
+  <path fill="#917c83" d="m0 312 86-28 66 8 50-19 66 25 39-5 50-27 26 5 94 42 60-2 39 13 64-26 64-3 38-23 21 6 58-25 52 21 87-30v148H0z"/>
+  <path fill="#fed7a8" d="m297 297 60-31 26 5 42 19-47-9-12 7-8-11zm419-9 26-16 21 6 58-25 45 18-40-7-14 8-10-3-32 15-23-4z"/>
+  <path fill="#526579" d="M0 311q132-22 296 8t238 23l124-17 72 6 167-40 63 4v91H0z"/>
+  <path fill="#254d62" d="M400 364q119-5 210-19l75-2 116-23 88 1 71-15v72z"/>
+  <path fill="url(#water)" d="M0 366h960v274H0z"/>
+  <path fill="#fff0bd" d="M401 369h351l-123 7-199-3zm120 13 145-3-24 5-151 2zm-93 11 246 2-111 5zm58 19 165-7-32 9zm21 12 66-4 107 3-129 6zm-14 16 106-6 36 4-82 6zm42 13h118l-47 6zm-12 17 95-5-32 7z"/>
+  <path fill="#fcecd3" d="M650 401h237l-37 4zm-545 41 259-5-75 7zm547 36 231 1-83 5zM344 506l160-6-55 7z"/>
+  <g transform="translate(760 420)">
+    <path fill="#fff5d6" d="M-5-81v69h-32zm5 14v55h21z"/>
+    <path fill="#254d62" d="M-41-8h71L18 1h-48z"/>
+  </g>
+  <g fill="#37646a">
+    <path d="M0 207q122 11 267 96t173 71L0 392z"/>
+    <use xlink:href="#cedar" x="191" y="319"/>
+    <use xlink:href="#cedar" transform="translate(227 332) scale(.8)"/>
+    <use xlink:href="#cedar" transform="translate(261 351) scale(.63)"/>
+    <use xlink:href="#cedar" transform="translate(289 358) scale(.52)"/>
+    <use xlink:href="#cedar" transform="translate(320 367) scale(.38)"/>
+  </g>
+  <g fill="#173f4c">
+    <use xlink:href="#cedar" transform="translate(40 391) scale(2.3)"/>
+    <use xlink:href="#cedar" transform="translate(122 426) scale(1.65)"/>
+    <use xlink:href="#cedar" transform="translate(158 431) scale(1.12)"/>
+    <use xlink:href="#cedar" transform="translate(202 426) scale(.86)"/>
+    <path d="M0 278q80 42 269 113l56 8-325 60z"/>
+  </g>
+  <path fill="#e9d0a8" d="M0 432q217-46 363-33-486 48 12 93 341 18 545 148H0z"/>
+  <path fill="#fff4d8" d="M201 445q-10 31 214 42 336 15 516 139-196-105-539-128-227-15-191-53z"/>
+  <path fill="#bd8964" d="M0 469q88-16 201 17l-61-1 214 66 102 6 304 83H0z"/>
+  <path fill="#6e5c54" d="m33 518 194-26-54 13 20 6-116 24zm162 47 224-35-44-13 19-3 45 11 83-10-18 16-277 53z"/>
+  <path fill="#ffdab2" d="m195 565 216-36 13 4-212 36z"/>
+  <path fill="#153e44" d="m0 508 47 72-14-110 36 115 19-80 6 86 52-65-22 75 66-36-17 43 90 32H0zm960 36-45 67 3-73-27 68-20-28-5 45-40 17h134z"/>
+  <path d="M424 199q14-5 25 6 6-13 23-13m201-50q12-4 19 6 6-13 21-12m21 24q9-2 14 5 6-8 13-8" stroke="#254d62" fill="none" stroke-linecap="round" stroke-width="4"/>
+</svg>
