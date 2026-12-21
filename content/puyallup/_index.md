@@ -12,10 +12,6 @@ heroAlt: "Illustrated overhead view of the Puyallup duplex and its two garages"
 heroCaption: "3D model of the property"
 archive:
   - https://ssl.cdn-redfin.com/photo/1/bigphoto/762/1899762_0.jpg
-  - https://ssl.cdn-redfin.com/photo/1/bigphoto/762/1899762_7_0.jpg
-  - https://ssl.cdn-redfin.com/photo/1/bigphoto/762/1899762_21_0.jpg
-  - https://ssl.cdn-redfin.com/photo/1/bigphoto/762/1899762_11_0.jpg
-  - https://ssl.cdn-redfin.com/photo/1/bigphoto/762/1899762_16_0.jpg
 model:
   name: outdoor
   alt: "3D model of the duplex from the street: one long single-story building with a garage for each home, lawns and trees"
@@ -35,6 +31,7 @@ facts:
   - ["Parking", "Garage, plus two cars in the driveway"]
 units:
   - name: "5609"
+    available: true
     size: "2 bedrooms, 2 baths, garage"
     text: "A vaulted ceiling draws the eye up from the black brick fireplace and its wood mantel. Through the archway, the expanded kitchen pairs new cabinets and counters with a glass cooktop, double oven and deep sink beneath the window. Slide open the dining room door to take dinner out to the patio."
     model:
@@ -60,7 +57,7 @@ units:
       - "Garden beds that are yours to plant"
     note: "Room dimensions and 3D models are approximate. Please confirm measurements before buying or moving furniture."
   - name: "5611"
-    text: "This home is currently unavailable."
+    available: false
 ---
 Set on a quiet cul-de-sac, these single-story homes have mirror-image floor plans, individual garages and a shared backyard lawn.
 

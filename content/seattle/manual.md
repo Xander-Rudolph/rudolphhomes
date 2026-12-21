@@ -116,7 +116,9 @@ The deck is for everyone in the building, with tables, benches and a wide view o
 
 **To the airport by train:** walk to Westlake Station and take the 1 Line toward the airport. The ride is about 40 minutes. [Check times and fares with Sound Transit](https://www.soundtransit.org/ride-with-us/routes-schedules/1-line).
 
-**Parking:** the condo has no space and no visitor pass. Street parking is mostly limited to 2 to 4 hours, so read the signs.
+**Parking:** unless we arranged a spot for your longer stay, the condo has no space. There is no visitor pass. Street parking is mostly limited to 2 to 4 hours, so read the signs. These garages are close by:
+
+{{< garages >}}
 
 ## Downtown scavenger hunt {#downtown}
 

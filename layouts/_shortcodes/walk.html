@@ -1,19 +1,32 @@
+{{- $stops := .Page.Params.walk }}
+{{- $places := slice }}{{ range $stops }}{{ $places = $places | append (printf "%s, Seattle, WA" .place) }}{{ end }}
+{{- $last := sub (len $places) 1 }}
+{{- $route := printf "https://www.google.com/maps/dir/?%s" (querify "api" "1" "travelmode" "walking" "origin" (index $places 0) "destination" (index $places $last) "waypoints" (delimit (after 1 (first $last $places)) "|")) | safeURL }}
 <div class="walk">
   <div class="walk-status" hidden>
     <strong role="status"></strong>
-    <button type="button">Start over</button>
-    <progress value="0" max="{{ len .Page.Params.walk }}" aria-label="Stops completed"></progress>
+    <button type="button" class="walk-reset">Start over</button>
+    <progress value="0" max="{{ len $stops }}" aria-label="Stops completed"></progress>
     <small>Check off each find. Your progress stays in this browser.</small>
   </div>
+  <figure class="walk-map" hidden>
+    <iframe title="Google map of the stop" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <figcaption class="sr" aria-live="polite"></figcaption>
+  </figure>
   <ol>
-    {{- range .Page.Params.walk }}
+    {{- range $i, $stop := $stops }}
+    {{- $query := querify "api" "1" "query" (index $places $i) }}
+    {{- $link := printf "https://www.google.com/maps/search/?%s" $query | safeURL }}
+    {{- $embed := printf "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s%s!6i17" (index $places $i | urlquery) }}
     <li>
       <label><input type="checkbox" value="{{ .id }}"><span>{{ .goal }}</span></label>
       <p>{{ .clue }}</p>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query={{ .place }},+Seattle,+WA" aria-label="Map for {{ .place }}">{{ .place }} ↗</a>
+      <button type="button" class="walk-show" data-place="{{ .place }}" data-map="{{ $embed }}" hidden>Stuck? Show me on the map<span class="sr"> ({{ .goal }})</span></button>
+      <a href="{{ $link }}" aria-label="Map for {{ .place }}">{{ .place }} ↗</a>
     </li>
     {{- end }}
   </ol>
+  <p class="walk-route"><a href="{{ $route }}">Open the whole walk in Google Maps ↗</a></p>
 </div>
 {{- $js := resources.Get "js/walk.js" | minify | fingerprint }}
 <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

@@ -1,0 +1,4 @@
+{{- /* False when every home on the page is marked available: false. Pages without units count as open. */ -}}
+{{- $open := not .Params.units -}}
+{{- range .Params.units }}{{ if ne .available false }}{{ $open = true }}{{ end }}{{ end -}}
+{{- return $open -}}

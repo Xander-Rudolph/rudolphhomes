@@ -2,8 +2,36 @@
   const walk = document.querySelector(".walk");
   const boxes = [...walk.querySelectorAll("input")];
   const status = walk.querySelector(".walk-status");
-  const reset = status.querySelector("button");
+  const reset = status.querySelector(".walk-reset");
+  const stops = [...walk.querySelectorAll("li")];
+  const map = walk.querySelector(".walk-map");
   const key = "rudolph-homes.seattle-walk";
+
+  // The place name stays hidden until a guest asks for it or finds the stop.
+  // Google Maps loads only after the first tap.
+  function reveal(stop) {
+    stop.querySelector("a").hidden = false;
+    stop.querySelector(".walk-show").hidden = true;
+  }
+
+  function show(stop) {
+    const button = stop.querySelector(".walk-show");
+    const frame = map.querySelector("iframe");
+    reveal(stop);
+    map.querySelector("figcaption").textContent = button.dataset.place;
+    if (frame.src !== button.dataset.map) frame.src = button.dataset.map;
+    stop.querySelector("p").after(map);
+    map.hidden = false;
+  }
+
+  function hideAnswers() {
+    map.hidden = true;
+    stops.forEach((stop, i) => {
+      const found = boxes[i].checked;
+      stop.querySelector("a").hidden = !found;
+      stop.querySelector(".walk-show").hidden = found;
+    });
+  }
 
   function storageUnavailable() {
     status.querySelector("small").textContent = "Keep this page open. This browser can't save your progress.";
@@ -30,9 +58,24 @@
   } catch {
     storageUnavailable();
   }
-  walk.addEventListener("change", update);
+  hideAnswers();
+  stops.forEach(stop => {
+    stop.querySelector(".walk-show").addEventListener("click", () => {
+      show(stop);
+      stop.querySelector("a").focus({ preventScroll: true });
+    });
+  });
+  walk.addEventListener("change", event => {
+    const stop = event.target.closest("li");
+    if (event.target.checked) {
+      reveal(stop);
+      if (stop.contains(map)) map.hidden = true;
+    }
+    update();
+  });
   reset.addEventListener("click", () => {
     boxes.forEach(box => { box.checked = false; });
+    hideAnswers();
     update();
     boxes[0].focus();
   });

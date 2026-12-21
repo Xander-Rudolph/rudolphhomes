@@ -1,8 +1,13 @@
 {{ define "main" }}
+{{- $open := partial "vacant.html" . }}
 {{- $archive := partialCached "archive.html" . .Path }}
+{{- /* the first archive photo is the cover, unless Street View takes its place */}}
+{{- $photos := $archive }}{{ if not .Params.streetView }}{{ $photos = after 1 $archive }}{{ end }}
 <div class="overview">
 {{- if and .Params.model (not $archive) }}
   {{ partial "model.html" (dict "from" . "model" .Params.model) }}
+{{- else if .Params.streetView }}
+  <figure class="cover"><iframe src="{{ .Params.streetView.src }}" title="{{ .Params.streetView.title }}" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></figure>
 {{- else }}
   {{ partial "cover.html" (dict "page" . "sizes" "(min-width: 56rem) 46vw, 90vw") }}
 {{- end }}
@@ -11,6 +16,9 @@
   <h1>{{ .Title }}</h1>
   <p class="details">{{ .Params.details }}</p>
   {{ .Content }}
+  {{- if $open }}{{ with .Params.whenAvailable }}
+  <p>{{ . }}</p>
+  {{- end }}{{ end }}
   {{- with .Params.button }}
   <p><a class="button" href="{{ index . 1 }}">{{ index . 0 }}</a></p>
   {{- else }}
@@ -30,6 +38,13 @@
 {{- with .Params.units }}
 <div class="units{{ if $.Params.model }} stacked{{ end }}">
 {{- range . }}
+  {{- if eq .available false }}
+  <section class="occupied">
+    <h2>{{ .name }}</h2>
+    <p>Currently unavailable</p>
+  </section>
+  {{- continue }}
+  {{- end }}
   <section>
     <h2>{{ .name }}</h2>
     {{- with .size }}
@@ -49,10 +64,10 @@
 {{- end }}
 </div>
 {{- end }}
-{{- if or .Params.gallery (gt (len $archive) 1) }}
+{{- /* no interior photos while every home is occupied */}}
+{{- if and $open (or .Params.gallery $photos) }}
 <section class="tour">
   {{- if $archive }}
-  <h2>From the 2022 sale listing</h2>
   <p>These earlier photos may show either home in the duplex. Finishes and furnishings may have changed.</p>
   {{- else }}
   <h2>Inside the condo</h2>
@@ -65,13 +80,19 @@
     {{- range $i, $img := .Resources.Match "photos/airbnb-*.jpg" }}
       {{ partial "photo.html" (dict "image" . "alt" (printf "Seattle condo, additional Airbnb photo %d" (add $i 1)) "sizes" $sizes "zoom" true) }}
     {{- end }}
-    {{- range $i, $img := after 1 $archive }}
-      <a href="{{ .RelPermalink }}"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Title }}, 2022 listing photo {{ add $i 2 }}" loading="lazy"></a>
+    {{- range $i, $img := $photos }}
+      <a href="{{ .RelPermalink }}"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Title }}, photo {{ add $i 1 }}" loading="lazy"></a>
     {{- end }}
   </div>
   {{- with .Params.button }}
   <p><a href="{{ index . 1 }}?modal=PHOTO_TOUR_SCROLLABLE">View the full photo tour on Airbnb ↗</a></p>
   {{- end }}
+</section>
+{{- end }}
+{{- if .Params.garages }}
+<section class="tour" id="parking">
+  <h2>Parking nearby</h2>
+  {{ partial "garages.html" . }}
 </section>
 {{- end }}
 {{- if .Params.model }}

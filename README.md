@@ -12,7 +12,13 @@ Built with [Hugo](https://gohugo.io): you edit the text files in `content/`, and
 | Photos | `content/seattle/photos/` |
 | 3D models of the Puyallup duplex | `content/puyallup/models/`, with a picture of each in `content/puyallup/photos/` |
 
-The duplex pages list selected 2022 sale photos under `archive`. Hugo fetches and resizes them when building the site. If a photo is unavailable, the build skips it. Remove the list to use the Shoreline illustration or Puyallup model alone.
+The duplex pages list selected 2022 sale photos under `archive`. Hugo fetches and resizes them when building the site. If a photo is unavailable, the build skips it. Remove the list to use the Puyallup model alone.
+
+Each home under `units` has an `available` line. `false` greys the home out and hides its details; `true` shows them again. When every home on a page is `false`, the interior photos are hidden too and the home page card says "Currently unavailable".
+
+The Shoreline page opens with Google Street View. To change the view, use Share, then Embed a map in Google Maps, and put the `src` address under `streetView` in `content/shoreline/_index.md`. The home page shows the illustration instead.
+
+Nearby garages are listed under `garages` in `content/seattle/_index.md` and appear on the condo page and in the guest manual. When you recheck the rates, update `garagesChecked` too.
 
 Additional condo photos named `airbnb-*.jpg` appear in the Seattle gallery automatically. To give one a specific order and description, rename it without the prefix and add it to `gallery` in `content/seattle/_index.md`.
 

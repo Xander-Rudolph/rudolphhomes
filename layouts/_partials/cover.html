@@ -2,10 +2,10 @@
 {{- $archive := partialCached "archive.html" $page $page.Path -}}
 {{- $caption := $page.Params.heroCaption -}}
 <figure class="cover">
-  {{- if $archive }}
+  {{- if and $archive (not $page.Params.streetView) }}
     {{- $photo := index $archive 0 }}
-    <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ $page.Title }} in the 2022 sale listing">
-    {{- $caption = "2022 listing photo" }}
+    <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ index (split $page.Title " ") 0 }} home from the street">
+    {{- $caption = "" }}
   {{- else }}{{ with $page.Params.hero }}
     {{ partial "photo.html" (dict "from" $page "name" . "alt" $page.Params.heroAlt "sizes" $.sizes "eager" true) }}
   {{- else with $page.Params.illustration }}
