@@ -59,7 +59,8 @@ footer{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding:2.5rem var(--side);mar
 .tour{padding:1rem var(--side) 0}
 .gallery{display:grid;gap:1rem;margin:1.5rem 0}
 .gallery img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:.3rem}
-.gallery a{cursor:zoom-in}
+.gallery a,.plan a{cursor:zoom-in}
+.plan{max-width:44rem;margin:1.5rem 0}.plan img{border-radius:.3rem}
 .gallery a:hover{outline:2px solid var(--oak);outline-offset:3px}
 .license{padding:1.5rem var(--side) 0;color:var(--soft);font-size:1rem}
 @media (min-width:44rem){.units,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.units section:only-child{grid-column:1/-1}}

@@ -15,7 +15,7 @@ Built with [Hugo](https://gohugo.io): you edit the text files in `content/`, and
 The Shoreline page lists selected 2022 sale photos under `archive`. Hugo fetches and resizes them when building the site. If a photo is unavailable, the build skips it.
 
 Each home under `units` has an `available` line. `false` greys the home out and hides its details; `true` shows them again. A home's `model` always shows, because it holds no furniture or belongings. When every home on a page is `false`, the interior photos are hidden too and the home page card says "Currently unavailable".
-A home's own photos go under its `gallery`, and show only while it is available.
+A home's own photos go under its `gallery` and its drawing under `floorPlan`. Both show only while it is available. The drawing comes from `src/puyallup_floor_plan.py` in `house-model`.
 
 `button` is the main link of a page, such as the listing on Airbnb or TurboTenant. It shows only while a home there is available; after that the page asks for an email instead. `askByEmail: true` keeps the email link below the button.
 

@@ -78,6 +78,12 @@
 </div>
 {{- end }}
 {{- range .Params.units }}
+  {{- if and .floorPlan (ne .available false) }}
+<section class="tour">
+  <h2>Floor plan of {{ .name }}</h2>
+  <p class="plan">{{ partial "photo.html" (dict "from" $ "name" (index .floorPlan 0) "alt" (index .floorPlan 1) "sizes" "(min-width: 48rem) 44rem, 90vw" "zoom" true) }}</p>
+</section>
+  {{- end }}
   {{- if and .gallery (ne .available false) }}
 <section class="tour">
   <h2>Inside {{ .name }}</h2>

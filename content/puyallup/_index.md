@@ -60,6 +60,7 @@ units:
       - "Space for your own washer and dryer (not included)"
       - "Patio, about 15 x 13 ft, and a backyard lawn shared with the other home"
       - "Garden beds that are yours to plant"
+    floorPlan: ["5609-plan", "Floor plan of 5609. Entry in the middle of the front, living room to its right, garage beyond. Primary bedroom with bath and closet front left, second bath behind it, second bedroom back left. Dining area with the patio door and kitchen along the back."]
     galleryNote: "These photos were edited with AI to remove furniture and personal belongings. The second bedroom photo shows the matching room in the home next door, with the floor changed to match 5609. Some details may differ in person."
     gallery:
       - ["5609-living-room", "Living room with a black brick fireplace and wood mantel"]
