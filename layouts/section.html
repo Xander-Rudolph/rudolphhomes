@@ -73,6 +73,19 @@
 {{- end }}
 </div>
 {{- end }}
+{{- range .Params.units }}
+  {{- if and .gallery (ne .available false) }}
+<section class="tour">
+  <h2>Inside {{ .name }}</h2>
+  {{ with .galleryNote }}<p class="note">{{ . }}</p>{{ end }}
+  <div class="gallery">
+    {{- range .gallery }}
+      {{ partial "photo.html" (dict "from" $ "name" (index . 0) "alt" (index . 1) "sizes" "(min-width: 56rem) 30vw, (min-width: 44rem) 44vw, 90vw" "zoom" true) }}
+    {{- end }}
+  </div>
+</section>
+  {{- end }}
+{{- end }}
 {{- /* no interior photos while every home is occupied */}}
 {{- if and $open (or .Params.gallery $photos) }}
 <section class="tour">
