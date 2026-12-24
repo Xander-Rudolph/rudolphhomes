@@ -19,10 +19,14 @@
   {{- if $open }}{{ with .Params.whenAvailable }}
   <p>{{ . }}</p>
   {{- end }}{{ end }}
-  {{- with .Params.button }}
+  {{- $mail := printf "mailto:%s?subject=%s" site.Params.email (replace (printf "Question about the %s" .Title) " " "%20") | safeURL }}
+  {{- with and $open .Params.button }}
   <p><a class="button" href="{{ index . 1 }}">{{ index . 0 }}</a></p>
+  {{- if $.Params.askByEmail }}
+  <p class="guest-links"><a href="{{ $mail }}">Ask a question by email</a></p>
+  {{- end }}
   {{- else }}
-  <p><a class="button" href="mailto:{{ site.Params.email }}?subject={{ replace (printf "Question about the %s" .Title) " " "%20" | safeURL }}">Ask about availability</a></p>
+  <p><a class="button" href="{{ $mail }}">Ask about availability</a></p>
   {{- end }}
   {{- with .GetPage "manual" }}
   <p class="guest-links"><a href="{{ .RelPermalink }}">Guest manual</a> <a href="{{ .RelPermalink }}#downtown">Downtown scavenger hunt</a></p>

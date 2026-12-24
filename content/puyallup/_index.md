@@ -24,11 +24,14 @@ model:
   max: "auto 86deg 64m"
   fov: "32deg"
   exposure: 0.8
+# shown while a home here is available. New listing: change the address
+button: ["Book a showing or apply on TurboTenant", "https://rental.turbotenant.com/p/5609-76th-st-ct-e-puyallup-wa/9ed698d5-a2f4-487e-85a0-673d3613af9b"]
+askByEmail: true
 facts:
   - ["Rent for 5609", "$2,450 a month"]
   - ["Deposit", "$2,450"]
   - ["Available", "February 2027"]
-  - ["Included", "Water, trash, basic landscaping"]
+  - ["Included", "Water, sewer, trash, recycling, basic landscaping"]
   - ["Pets", "Welcome"]
   - ["Parking", "Garage, plus two cars in the driveway"]
 units:
@@ -49,7 +52,7 @@ units:
       exposure: 0.8
     points:
       - "Refrigerator, dishwasher and microwave included"
-      - "Tile entry and new luxury vinyl plank flooring throughout the living spaces"
+      - "New luxury vinyl plank flooring throughout, with a tile entry"
       - "Living room, about 18 x 13 ft"
       - "Primary bedroom, about 13 x 13 ft, with its own bath and walk-in shower"
       - "Second bedroom, about 11 x 9 ft, with a wide closet"
@@ -57,14 +60,14 @@ units:
       - "Space for your own washer and dryer (not included)"
       - "Patio, about 15 x 13 ft, and a backyard lawn shared with the other home"
       - "Garden beds that are yours to plant"
-    galleryNote: "These photos were edited with AI to remove furniture and personal belongings. Some details may differ in person."
+    galleryNote: "These photos were edited with AI to remove furniture and personal belongings. The second bedroom photo shows the matching room in the home next door, with the floor changed to match 5609. Some details may differ in person."
     gallery:
       - ["5609-living-room", "Living room with a black brick fireplace and wood mantel"]
       - ["5609-kitchen", "Kitchen with a peninsula and dark wood cabinets"]
       - ["5609-dining", "Dining area with sliding doors to the backyard"]
       - ["5609-bedroom", "Primary bedroom with two windows"]
       - ["5609-shower", "Primary bathroom with a walk-in shower"]
-      - ["5609-office", "Carpeted second bedroom with a sliding closet door"]
+      - ["5609-office", "Second bedroom with a sliding closet door and a window to the backyard"]
       - ["5609-bath", "Hall bathroom with a combination tub and shower"]
     note: "Room dimensions and 3D models are approximate. Please confirm measurements before buying or moving furniture."
   - name: "5611"
