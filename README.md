@@ -15,6 +15,9 @@ Built with [Hugo](https://gohugo.io): you edit the text files in `content/`, and
 The Shoreline page lists selected 2022 sale photos under `archive`. Hugo fetches and resizes them when building the site. If a photo is unavailable, the build skips it.
 
 Each home under `units` has an `available` line. `false` greys the home out and hides its details; `true` shows them again. A home's `model` always shows, because it holds no furniture or belongings. When every home on a page is `false`, the interior photos are hidden too and the home page card says "Currently unavailable".
+A home's own photos go under its `gallery`, and show only while it is available.
+
+`button` is the main link of a page, such as the listing on Airbnb or TurboTenant. It shows only while a home there is available; after that the page asks for an email instead. `askByEmail: true` keeps the email link below the button.
 
 The duplex pages open with Google Street View. To change the view, use Share, then Embed a map in Google Maps, and put the `src` address under `streetView` in the property's `_index.md`. The home page shows the Shoreline illustration and the Puyallup model picture instead.
 
