@@ -2,7 +2,7 @@
 title: "Puyallup duplex"
 weight: 3
 stay: "Long-term"
-details: "2 bedrooms · 2 baths · Garage"
+details: "2 bedrooms · 2 baths · 1,176 sq ft · Garage"
 summary: "Explore 5609, a single-story home with a vaulted living room, an expanded kitchen and a patio overlooking the lawn."
 description: "Tour 5609 in Puyallup, a renovated two-bedroom, two-bath rental with a garage, brick fireplace, patio and garden beds on a quiet cul-de-sac."
 # only the resized copies of the pictures are published, and each model once
@@ -34,7 +34,7 @@ facts:
 units:
   - name: "5609"
     available: true
-    size: "2 bedrooms, 2 baths, garage"
+    size: "2 bedrooms, 2 baths, 1,176 sq ft, garage"
     text: "A vaulted ceiling draws the eye up from the black brick fireplace and its wood mantel. Through the archway, the expanded kitchen pairs new cabinets and counters with a glass cooktop, double oven and deep sink beneath the window. Slide open the dining room door to take dinner out to the patio."
     model:
       name: "5609"
