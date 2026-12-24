@@ -57,6 +57,15 @@ units:
       - "Space for your own washer and dryer (not included)"
       - "Patio, about 15 x 13 ft, and a backyard lawn shared with the other home"
       - "Garden beds that are yours to plant"
+    galleryNote: "These photos were edited with AI to remove furniture and personal belongings. Some details may differ in person."
+    gallery:
+      - ["5609-living-room", "Living room with a black brick fireplace and wood mantel"]
+      - ["5609-kitchen", "Kitchen with a peninsula and dark wood cabinets"]
+      - ["5609-dining", "Dining area with sliding doors to the backyard"]
+      - ["5609-bedroom", "Primary bedroom with two windows"]
+      - ["5609-shower", "Primary bathroom with a walk-in shower"]
+      - ["5609-office", "Carpeted second bedroom with a sliding closet door"]
+      - ["5609-bath", "Hall bathroom with a combination tub and shower"]
     note: "Room dimensions and 3D models are approximate. Please confirm measurements before buying or moving furniture."
   - name: "5611"
     available: false
